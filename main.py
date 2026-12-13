@@ -1,61 +1,50 @@
 # main.py
 import copy
 import random
-import sys
 
-matrix = None
+MIN_RANDOM = -100
+MAX_RANDOM = 100
 
+def read_int(prompt, min_value=None):
+    """Запрашивает целое число, пока ввод не станет корректным."""
+    while True:
+        try:
+            value = int(input(prompt))
+        except ValueError:
+            print("Ошибка: введите целое число.")
+            continue
+        if min_value is not None and value < min_value:
+            print(f"Число должно быть не меньше {min_value}.")
+            continue
+        return value
 
 def input_size():
     """Ввод количества строк и столбцов двумерного массива."""
-    global matrix
-    while True:
-        try:
-            h = int(input("Введите количество строк (высоту): "))
-            w = int(input("Введите количество столбцов (ширину): "))
-            if h <= 0 or w <= 0:
-                print("Размеры массива должны быть положительными числами.")
-                continue
-            matrix = None  # Сброс старого массива при смене размеров
-            return h, w
-        except ValueError:
-            print("Ошибка: введите целое положительное число.")
+    h = read_int("Введите количество строк (высоту): ", min_value=1)
+    w = read_int("Введите количество столбцов (ширину): ", min_value=1)
+    return h, w
 
 
 def create_matrix(h, w):
-    """Создание массива вручную с показом индексов или автоматически случайными числами."""
-    global matrix
+    """Меню создания массива. Возвращает новый массив или None при выходе."""
     while True:
         print("\n--- Создание массива ---")
         print("1. Вручную")
-        print("2. Автоматически (случайные целые числа от 0 до 100)")
+        print(f"2. Автоматически (случайные целые числа от {MIN_RANDOM} до {MAX_RANDOM})")
         print("3. Назад")
         choice = input("Выберите пункт: ").strip()
 
         if choice == "1":
-            new_matrix = []
-            for i in range(h):
-                row = []
-                for j in range(w):
-                    while True:
-                        try:
-                            val = int(input(f"Элемент под индексом [{i}][{j}]: "))
-                            row.append(val)
-                            break
-                        except ValueError:
-                            print("Ошибка: введите целое число.")
-                new_matrix.append(row)
-            matrix = new_matrix
+            matrix = create_matrix_manual(h, w)
             print("Массив успешно введён вручную.")
-            break
-        elif choice == "2":
-            matrix = [[random.randint(0, 100) for _ in range(w)] for _ in range(h)]
-            print("Массив успешно заполнен случайными числами от 0 до 100.")
-            break
-        elif choice == "3":
-            break
-        else:
-            print("Неверный пункт, попробуйте снова.")
+            return matrix
+        if choice == "2":
+            matrix = create_matrix_random(h, w)
+            print(f"Массив успешно заполнен случайными числами от {MIN_RANDOM} до {MAX_RANDOM}.")
+            return matrix
+        if choice == "3":
+            return None
+        print("Неверный пункт, попробуйте снова.")
 
 
 def print_matrix(mat=None):
@@ -70,7 +59,7 @@ def print_matrix(mat=None):
 
 
 # Функция 4: Сумма элементов, имеющих оба нечётных индекса
-def func_4():
+def sum_odd_index_elements(matrix):
     total = 0
     h = len(matrix)
     w = len(matrix[0])
