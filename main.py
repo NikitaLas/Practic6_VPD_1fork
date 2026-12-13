@@ -174,7 +174,6 @@ def show_negative_below_diagonal(matrix):
     print(f"Отрицательные элементы ниже главной диагонали: {elements}")
     print(f"Количество: {count}")
 
-
 def show_swapped_columns(matrix):
     modified = swap_first_last_columns(matrix)
     if modified is None:
@@ -193,3 +192,67 @@ FUNCTION_MENU = {
     "д": show_swapped_columns, "d": show_swapped_columns,
 }
 
+def functions_menu(matrix):
+    """Подменю выполнения функций (пункты а-е)."""
+    if matrix is None:
+        print("Ошибка: массив ещё не создан. Сначала выполните пункты 1 и 2!")
+        return
+
+    while True:
+        print("\n--- Меню функций (Вариант 16) ---")
+        print("а. Сумма элементов с обоими нечётными индексами (Задание 4)")
+        print("б. Сумма элементов каждого столбца и строки (Задание 6)")
+        print("в. Сумма элементов выше главной диагонали (Задание 9)")
+        print("г. Количество отрицательных элементов ниже главной диагонали (Задание 11)")
+        print("д. Поменять местами первый и последний столбец (Задание 19)")
+        print("е. Назад")
+        sub_choice = input("Выберите подпункт (а-е): ").strip().lower()
+
+        if sub_choice in ("е", "e"):
+            break
+        action = FUNCTION_MENU.get(sub_choice)
+        if action:
+            action(matrix)
+        else:
+            print("Неверный пункт. Выберите букву от а до е.")
+
+
+# main menu
+
+def main():
+    matrix = None
+    h, w = 0, 0
+
+    while True:
+        print("\n========== ГЛАВНОЕ МЕНЮ ==========")
+        print("1. Ввод размера массива")
+        print("2. Создание массива")
+        print("3. Просмотр созданного массива")
+        print("4. Выполнение функций")
+        print("5. Выход")
+        choice = input("Выберите пункт меню (1-5): ").strip()
+
+        if choice == "1":
+            h, w = input_size()
+            matrix = None  # старый массив больше не подходит по размерам
+            print(f"Размерность установлена: {h} строк x {w} столбцов.")
+        elif choice == "2":
+            if h <= 0 or w <= 0:
+                print("Сначала укажите размеры в пункте 1!")
+            else:
+                new_matrix = create_matrix(h, w)
+                if new_matrix is not None:
+                    matrix = new_matrix
+        elif choice == "3":
+            print_matrix(matrix)
+        elif choice == "4":
+            functions_menu(matrix)
+        elif choice == "5":
+            print("Выход из программы. До свидания!")
+            break
+        else:
+            print("Неверный пункт. Введите число от 1 до 5.")
+
+
+if __name__ == "__main__":
+    main()
