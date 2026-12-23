@@ -7,7 +7,6 @@ import random
 MIN_RANDOM = -100
 MAX_RANDOM = 100
 
-
 def read_int(prompt, min_value=None):
     """Запрашивает целое число, пока ввод не станет корректным."""
     while True:
